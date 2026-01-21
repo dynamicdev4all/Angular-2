@@ -1,0 +1,30 @@
+<p>Student CRUD Operations</p>
+
+<h2>Total  : {{students.length}}</h2>
+<table border="2" cellpadding="10">
+    <tr>
+        <th>Roll No</th>
+        <th>Name</th>
+        <th>Status</th>
+        <th>Actions</th>
+    </tr>
+    <tr *ngFor="let student of students">
+        <td>{{student.rollNo}}</td>
+        <td>{{student.name}}</td>
+        <td>{{student.isActive}}</td>
+        <td>
+            <button>Edit</button> &nbsp;
+            <button>Delete</button>
+        </td>
+    </tr>
+</table>
+
+<button (click)="showHideNewStudentForm()">Create New</button>
+<br>
+
+<div *ngIf="newStudentFormShow">
+    <h3>New Student Form</h3>
+    <input type="text" placeholder="Student Roll No" [(ngModel)]="newStudentRollNo">
+    <input type="text" placeholder="Student Name" [(ngModel)]="newStudentName">
+    <button (click)="createNewStudent()">Add</button>
+</div>
